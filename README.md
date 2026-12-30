@@ -38,25 +38,12 @@ New sign-ups are viewers. To start without demo data, sign up and run `npm run m
 
 **If you used the earlier version of this backend:** deliveries now have a unique `reference`, and roads and hubs have unique indexes. Start with a new database name or a reset seed.
 
-### With Docker
-
-```bash
-cp .env.example .env        # then set JWT_SECRET
-docker compose up --build   # http://localhost:8080
-```
 
 Sign up, then make yourself an admin:
 `docker compose exec api node scripts/makeAdmin.js you@company.com`
 
 Settings live in `backend/.env` and are read directly with `process.env`, for example `process.env.MONGODB_URI`. Optional ones fall back to the values in `.env.example`.
 
-## Tests
-
-```bash
-cd backend
-npm test                                                                  # algorithms
-TEST_MONGODB_URI=mongodb://127.0.0.1:27017/logistics_test npm test        # plus the full API; wipes that database
-```
 
 ## API
 
