@@ -1,0 +1,95 @@
+.landing { background: var(--surface); }
+.landing .wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.landing section[id] { scroll-margin-top: 1rem; }
+
+.site-bar { background: var(--ground); }
+.site-bar .wrap { display: flex; align-items: center; gap: 2.5rem; min-height: 76px; }
+.site-bar nav { display: flex; align-items: center; }
+.site-bar__links { gap: 1.75rem; }
+.site-bar__links a { padding: 0.5rem 0; color: var(--ink); font-weight: 550; text-decoration: none; }
+.site-bar__links a:hover { text-decoration: underline; }
+.site-bar__account { gap: 0.25rem; margin-left: auto; }
+
+.hero { padding-block: 2.25rem 5rem; background: linear-gradient(var(--ground) 65%, var(--surface) 65%); }
+.hero__copy { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: end; margin-bottom: 2.5rem; }
+.hero h1 { font-size: var(--text-hero); font-weight: 650; line-height: 1.06; letter-spacing: -0.03em; }
+.hero__copy p { max-width: 44ch; color: var(--ink-soft); font-size: 1.1875rem; }
+
+/* The planner is the one loud thing on the page. */
+.planner { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 48px -24px rgb(17 35 58 / 0.28); }
+.planner__side { padding: 1.5rem; border-right: 1px solid var(--line); }
+.planner__trip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+.planner .route-card { padding: 0; border: 0; border-radius: 0; }
+.planner .route-card--closed { padding: 1rem 1.15rem; border-radius: var(--radius); }
+.planner__map { display: flex; flex-direction: column; min-width: 0; }
+.planner__map .map { flex: 1; max-height: 560px; }
+.planner__status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--line); font-weight: 550; }
+
+.section { padding-block: 5rem; }
+.section--tint { background: var(--ground); }
+.section h2 { font-size: var(--text-section); letter-spacing: -0.02em; line-height: 1.15; }
+#closures { padding-top: 0; }
+
+/* Three stops on one route, in the order they happen. */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.5rem; }
+.steps li { position: relative; padding: 2.25rem 2.5rem 0 0; }
+.steps li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 4px; background: var(--route); }
+.steps li:last-child::before { right: auto; width: 0; }
+.steps li::after { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border: 4px solid var(--route); border-radius: 50%; background: var(--surface); }
+.steps li:last-child::after { background: var(--route); }
+.steps h3 { font-size: 1.1875rem; }
+.steps p { max-width: 38ch; margin-top: 0.5rem; color: var(--ink-soft); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 5rem; align-items: center; }
+.split p { max-width: 46ch; margin-top: 1rem; color: var(--ink-soft); font-size: 1.0625rem; }
+
+.cost, .access { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 1.25rem 1.5rem 0.75rem; }
+.access { overflow-x: auto; padding: 0.25rem 0.75rem; }
+.cost__bar { display: flex; gap: 3px; height: 28px; margin-bottom: 0.5rem; }
+.cost__bar span { flex-basis: 0; transition: flex-grow 0.3s ease-out; }
+.cost__distance { background: var(--route); }
+.cost__time { background: var(--ink); }
+.cost__fuel { background: #7fa6ec; }
+.cost__key { display: inline-block; width: 12px; height: 12px; margin-right: 0.7rem; border-radius: 2px; }
+.cost caption { padding-inline: 0; }
+.cost th, .cost td { padding-inline: 0; }
+.cost tfoot th, .cost tfoot td { border-bottom: 0; color: var(--ink); font-size: 1.125rem; font-weight: 700; }
+
+.access thead th { background: none; }
+.access th:not(:first-child), .access td { width: 17%; text-align: center; }
+.access tbody th { color: var(--ink); font-size: var(--text-m); font-weight: 500; white-space: normal; }
+.access tbody tr:last-child > * { border-bottom: 0; }
+.access svg { display: inline-block; vertical-align: middle; fill: none; stroke: var(--route); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.site-footer { padding-block: 4rem 2rem; background: var(--ink); color: #fff; }
+.site-footer :focus-visible { outline-color: #fff; }
+.site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2rem; align-items: center; }
+.site-footer h2 { font-size: var(--text-section); letter-spacing: -0.02em; }
+.site-footer p { margin-top: 0.5rem; color: #c6d1df; }
+.site-footer .logo { grid-column: 1 / -1; justify-self: stretch; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #33475f; }
+
+@media (max-width: 960px) {
+  .site-bar__links { display: none !important; }
+  .hero__copy, .split, .planner { grid-template-columns: minmax(0, 1fr); }
+  .hero__copy { align-items: start; }
+  .planner__side { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .hero { padding-block: 1.25rem 3.5rem; }
+  .section { padding-block: 3.5rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+  .steps li { padding: 0 0 2rem 2.25rem; }
+  .steps li::before { top: 4px; bottom: -4px; left: 7px; right: auto; width: 4px; height: auto; }
+  .steps li:last-child { padding-bottom: 0; }
+  .site-footer .wrap { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+@media (max-width: 480px) {
+  .site-bar .wrap { gap: 0.75rem; }
+  .site-bar .button { padding-inline: 0.7rem; font-size: var(--text-s); }
+  .planner__side { padding: 1.15rem; }
+  .planner__status { padding-inline: 1rem; }
+  .planner__map .map { padding-inline: 0.75rem; }
+  .access { padding-inline: 0; }
+  .access th, .access td { padding-inline: 0.45rem; }
+  .access tbody th, .access thead th { font-size: var(--text-s); }
+}

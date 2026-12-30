@@ -1,0 +1,41 @@
+.map-panel { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); }
+.map-panel__note { padding: 0 1rem 0.9rem; color: var(--ink-soft); font-size: var(--text-s); }
+.map { --map-ground: var(--surface); --map-lane: #a3b0bf; --map-ink: var(--ink); --map-path: var(--route); display: block; overflow: visible; width: 100%; height: auto; max-height: max(420px, calc(100vh - 340px)); }
+.map__lane { stroke: var(--map-lane); stroke-width: 2.2; }
+.map__hit { stroke: transparent; stroke-width: 16; }
+.map__arrow { fill: none; stroke: var(--ink-soft); stroke-width: 2.2; }
+.map__road--congested .map__lane { stroke: var(--slow-line); stroke-width: 3.4; }
+.map__road--congested .map__arrow { stroke: var(--slow); }
+.map__road--blocked .map__lane { stroke: var(--closed); stroke-width: 2.6; stroke-dasharray: 6 6; }
+.map__closed { fill: var(--closed); }
+.map__closed-bar { stroke: #fff; stroke-width: 2.6; }
+.map__road--active { cursor: pointer; outline: none; }
+.map__road--active:hover .map__lane { stroke-width: 5; }
+.map__road--clear.map__road--active:hover .map__lane { stroke: var(--map-ink); }
+.map__road--active:focus-visible .map__hit { stroke: #b9cff8; }
+.map__road--active:focus-visible .map__lane { stroke: var(--map-ink); stroke-width: 4; }
+/* The chosen route, drawn from the start. */
+.map__path-bed { fill: none; stroke: var(--map-path); stroke-opacity: 0.18; stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
+.map__path { fill: none; stroke: var(--map-path); stroke-width: 6; stroke-linejoin: round; pointer-events: none; stroke-dasharray: 1; animation: drive 0.7s ease-out; }
+@keyframes drive { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.map__hub circle { fill: var(--map-ground); stroke: var(--map-ink); stroke-width: 2.4; }
+.map__hub--on circle { stroke: var(--map-path); stroke-width: 3.4; }
+.map__hub--end circle { fill: var(--map-path); stroke: var(--map-ground); stroke-width: 3; }
+.map__hub--off circle { stroke: var(--control-line); stroke-dasharray: 3 2; }
+.map__hub--off text { fill: var(--ink-soft); }
+.map__hub text { fill: var(--map-ink); font-size: 16px; font-weight: 550; paint-order: stroke; stroke: var(--map-ground); stroke-width: 5px; stroke-linejoin: round; }
+.map__hub--on text { font-weight: 700; }
+.map__hub { pointer-events: none; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; padding: 0.75rem 1.25rem; border-top: 1px solid var(--line); font-size: var(--text-s); }
+.legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.legend .legend__hint { margin-left: auto; color: var(--ink-soft); }
+.legend__line { width: 22px; border-top: 2px solid #a3b0bf; }
+.legend__line--congested { border-top: 3px solid var(--slow-line); }
+.legend__line--blocked { border-top: 3px dashed var(--closed); }
+.legend__line--path { border-top: 5px solid var(--route); }
+
+@media (max-width: 600px) {
+  .map__hub text { font-size: 19px; }
+  .legend .legend__hint { margin-left: 0; }
+}

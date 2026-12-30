@@ -1,0 +1,49 @@
+# Full stack at http://localhost:8080. Copy .env.example to .env first.
+x-backend: &backend
+  build: ./backend
+  restart: unless-stopped
+  environment: &backend-env
+    NODE_ENV: production
+    MONGODB_URI: mongodb://mongo:27017/logistics_route_optimization
+    REDIS_HOST: redis
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+    CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+    RUN_WORKER_IN_API: "false"
+    TRUST_PROXY: "1"
+  depends_on:
+    mongo: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped
+  api:
+    <<: *backend
+  worker:
+    <<: *backend
+    command: ["node", "src/queues/trafficWorker.js"]
+  mongo:
+    image: mongo:8
+    volumes: [mongo_data:/data/db]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    # noeviction: BullMQ jobs must never be dropped to free memory.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: [redis_data:/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  mongo_data:
+  redis_data:

@@ -1,0 +1,35 @@
+/* Blue means "the best route", as on any navigation map, and "the main action".
+   Amber and red are kept for slow and closed roads. Everything else is neutral. */
+:root {
+  --route: #1d5bd6;
+  --route-deep: #1748ab;
+  --route-tint: #e8effc;
+  --ink: #11233a;
+  --ink-raised: #1d3350;
+  --ink-soft: #536377;
+  --ground: #f3f6f9;
+  --line: #d8dfe8;
+  --control-line: #8593a5;
+  --surface: #ffffff;
+  --closed: #bd2a1e;
+  --closed-deep: #98200f;
+  --closed-tint: #fcebe9;
+  --slow: #835000;
+  --slow-line: #e09112;
+  --slow-tint: #fdf1da;
+  --clear: #17663f;
+  --clear-tint: #e2f3ea;
+
+  --font: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.75rem;
+  --text-section: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem);
+  --text-hero: clamp(2.125rem, 1.4rem + 2.2vw, 3.375rem);
+
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --page: 1360px;
+  --radius: 6px;
+  --radius-panel: 10px;
+}
